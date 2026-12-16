@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "雨夜车内 · 六句高冲突对手戏",
+    "style_profile": "realistic_cinema",
+    "language": "zh-CN",
+    "scene_id": "S03E07_SC12",
+    "fps": 30,
+    "frame_size": "1080x1920",
+    "note": "示例清单：覆盖 CU/MS/ECU/VO、抢话负 gap、backchannel、sts_override 降级演示、SFX 卡点"
+  },
+  "scene": {
+    "space_type": "car_interior",
+    "default_shot_scale": "MS",
+    "location": "城市高架桥下，车内，暴雨夜",
+    "time_of_day": "night",
+    "weather": "heavy_rain",
+    "ambience_note": "全程雨打车顶 + 远处闷雷 + 发动机怠速低频"
+  },
+  "lines": [
+    {
+      "line_id": "L01",
+      "speaker": "A",
+      "raw_text": "你到底把那份合同藏哪儿了？",
+      "spoken_text": "你到底……把那份合同，藏哪儿了？",
+      "shot_scale": "MS",
+      "delivery_filter": "none",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.48,
+        "restraint": 0.72,
+        "intimacy": 0.55,
+        "subtext_conflict": 0.82
+      },
+      "emotion_ref_tag": "suppressed_rage_question",
+      "engine_mode": "tts_ref",
+      "gap_ms": 0,
+      "pre_breath": "inhale_soft",
+      "note": "开场质问，压着嗓子，不看对方"
+    },
+    {
+      "line_id": "L02",
+      "speaker": "B",
+      "raw_text": "什么合同？我不知道你在说什么。",
+      "spoken_text": "什么合同？我不知道……你在说什么。",
+      "shot_scale": "CU",
+      "delivery_filter": "back_turned",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.36,
+        "restraint": 0.80,
+        "intimacy": 0.48,
+        "subtext_conflict": 0.92
+      },
+      "emotion_ref_tag": "deflect_avoidance",
+      "engine_mode": "tts_ref",
+      "gap_ms": 260,
+      "pre_breath": "nose_breath",
+      "note": "看向窗外，背身，声音发闷"
+    },
+    {
+      "line_id": "L03",
+      "speaker": "A",
+      "raw_text": "别装了。我以为你至少会等我，原来是我想多了。",
+      "spoken_text": "别装了。我以为，你至少会等我……原来，是我想多了。",
+      "shot_scale": "ECU",
+      "delivery_filter": "none",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.52,
+        "restraint": 0.60,
+        "intimacy": 0.86,
+        "subtext_conflict": 0.88
+      },
+      "emotion_ref_tag": "cold_accusation",
+      "engine_mode": "tts_ref",
+      "gap_ms": -180,
+      "pre_breath": false,
+      "note": "抢话打断 L02 的尾音，情绪由硬转软（典型情绪拐点句）",
+      "clauses": [
+        {
+          "clause_id": "L03a",
+          "spoken_text": "别装了",
+          "performance": {
+            "energy": 0.58,
+            "restraint": 0.62,
+            "intimacy": 0.80,
+            "subtext_conflict": 0.90
+          },
+          "emotion_ref_tag": "cold_accusation",
+          "pause_after_ms": 300,
+          "breath_after": "inhale_shaky"
+        },
+        {
+          "clause_id": "L03b",
+          "spoken_text": "我以为，你至少会等我",
+          "performance": {
+            "energy": 0.44,
+            "restraint": 0.50,
+            "intimacy": 0.88,
+            "subtext_conflict": 0.70
+          },
+          "emotion_ref_tag": "hopeful_fragile",
+          "pause_after_ms": 460,
+          "breath_after": "inhale_soft"
+        },
+        {
+          "clause_id": "L03c",
+          "spoken_text": "原来，是我想多了",
+          "performance": {
+            "energy": 0.22,
+            "restraint": 0.86,
+            "intimacy": 0.90,
+            "subtext_conflict": 0.92
+          },
+          "emotion_ref_tag": "hollow_realization",
+          "pause_after_ms": 0,
+          "breath_after": null
+        }
+      ]
+    },
+    {
+      "line_id": "L04",
+      "speaker": "B",
+      "raw_text": "我没有装。我只是不想让你也卷进来。",
+      "spoken_text": "我没装。我只是……不想让你，也卷进来。",
+      "shot_scale": "CU",
+      "delivery_filter": "none",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.40,
+        "restraint": 0.66,
+        "intimacy": 0.78,
+        "subtext_conflict": 0.74
+      },
+      "emotion_ref_tag": "tender_plea",
+      "engine_mode": "sts_override",
+      "fallback_mode": "tts_ref",
+      "scratch_audio_path": null,
+      "sts_reason": "acting_critical：全剧情绪转折点，需要真人 3 秒粗演提供真实气口与哭腔节奏",
+      "gap_ms": 520,
+      "pre_breath": "inhale_shaky",
+      "note": "表演关键句；未提供 scratch_audio_path 时自动回退并在 mix_report 列出"
+    },
+    {
+      "line_id": "L05",
+      "speaker": "A",
+      "raw_text": "太晚了。",
+      "spoken_text": "太晚了。",
+      "shot_scale": "VO",
+      "delivery_filter": "inner_thought",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.18,
+        "restraint": 0.90,
+        "intimacy": 0.92,
+        "subtext_conflict": 0.85
+      },
+      "emotion_ref_tag": "hollow_realization",
+      "engine_mode": "contextual_turn",
+      "gap_ms": 700,
+      "pre_breath": "exhale_sigh",
+      "note": "内心独白，贴耳、无现场空间"
+    },
+    {
+      "line_id": "L06",
+      "speaker": "B",
+      "raw_text": "那你告诉我，什么才不算晚！",
+      "spoken_text": "那你告诉我，什么……才算不晚！",
+      "shot_scale": "WS",
+      "delivery_filter": "mask_helmet",
+      "space_type": "car_interior",
+      "performance": {
+        "energy": 0.68,
+        "restraint": 0.30,
+        "intimacy": 0.45,
+        "subtext_conflict": 0.60
+      },
+      "emotion_ref_tag": "brittle_defiance",
+      "engine_mode": "tts_ref",
+      "gap_ms": -260,
+      "pre_breath": false,
+      "note": "抢话收尾，全景 + 隔着被雨水打湿的车窗（闷）"
+    }
+  ],
+  "backchannels": [
+    {
+      "speaker": "B",
+      "type": "huh_low",
+      "after_line": "L01",
+      "offset_ms": 420,
+      "gain_db": -19
+    },
+    {
+      "speaker": "A",
+      "type": "laugh_breath",
+      "after_line": "L04",
+      "offset_ms": 900,
+      "gain_db": -20
+    },
+    {
+      "speaker": "B",
+      "type": "tsk",
+      "after_line": "L03",
+      "offset_ms": 1150,
+      "gain_db": -18
+    }
+  ],
+  "sfx_events": [
+    {
+      "name": "thunder_distant",
+      "anchor_line": "L03",
+      "offset_ms": 2600,
+      "gain_db": -13
+    },
+    {
+      "name": "rain_gust",
+      "anchor_line": "L01",
+      "offset_ms": 200,
+      "gain_db": -16
+    },
+    {
+      "name": "cloth_rustle",
+      "anchor_line": "L02",
+      "offset_ms": -120,
+      "gain_db": -22
+    },
+    {
+      "name": "car_door_slam",
+      "anchor_line": "L06",
+      "offset_ms": 950,
+      "gain_db": -9
+    },
+    {
+      "name": "heartbeat",
+      "anchor_line": "L05",
+      "offset_ms": -60,
+      "gain_db": -14
+    }
+  ],
+  "bgm": {
+    "path": null,
+    "gain_db": -18,
+    "note": "示例未提供 BGM；填入 assets 或绝对路径后自动启用侧链闪避"
+  },
+  "native_bed": {
+    "path": null,
+    "gain_db": -14,
+    "note": "如输入为 AI 生成视频，先运行 scripts/extract_native_bed.py 得到环境声床后填这里"
+  }
+}

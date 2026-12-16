@@ -1,0 +1,531 @@
+# ============================================================================
+# cinema-drama-dubbing / style_profiles.yaml
+# 全题材通用的“虚拟声音部门”风格参数包
+# 每个 profile 覆盖：表演约束 / 口语化强度 / 时间轴交互 / 声学空间 / 响度标准
+# 载入优先级：manifest.meta.style_profile > 默认 realistic_cinema
+# ============================================================================
+
+schema_version: "1.0"
+
+defaults:
+  sample_rate: 48000
+  bit_depth: 24
+  channels: 2
+  # 全局硬约束（7 条铁律的数值化落地）
+  hard_rules:
+    forbid_dry_output: true            # 铁律5：禁止零混响干音直出
+    min_room_tone_rms_dbfs: -58.0      # 铁律5：任意 100ms 窗口不得绝对静音
+    absolute_silence_max_ms: 100       # 验收门禁：不允许超过该值的绝对静音断层
+    forbid_broadcast_reference: true   # 铁律1：参考音禁止播音腔
+    max_untrimmed_line_ms: 9000        # 单句未拆情绪句的最大允许时长
+    allow_negative_gap: true           # 铁律4：允许抢话叠音
+    negative_gap_range_ms: [-400, -120]
+
+# ----------------------------------------------------------------------------
+# 4 套全题材风格包
+# ----------------------------------------------------------------------------
+profiles:
+
+  # 1) 写实悬疑 / 犯罪 / 文艺片：克制、贴耳、空间真实、动态大
+  realistic_cinema:
+    label: "写实电影感（悬疑/犯罪/文艺）"
+    performance:
+      energy_range: [0.15, 0.70]        # 能量上限被压低，避免“用力表演”
+      restraint_range: [0.55, 1.00]     # 高克制 = 少气声外的戏剧化
+      intimacy_range: [0.40, 0.95]
+      subtext_range: [0.50, 1.00]
+      overacting_guard: true            # 超出 range 时在 mix_report 中告警
+    spoken_rewrite:
+      aggressiveness: 0.75              # 口语化重写强度（0~1）
+      allow_fillers: true               # 允许“嗯/啊/那个/就是”
+      allow_elision: true               # 允许吞音（不用→甭）
+      allow_syllable_drop: true         # 允许尾字弱化
+      max_filler_per_line: 2
+    timeline:
+      default_gap_ms: 220               # 常规句间停顿
+      min_gap_ms: 60
+      default_pre_breath: true
+      pre_breath_len_ms: [160, 420]
+      backchannel_gain_db: -17.0        # 听者反应轨电平
+      overlap_probability: 0.35         # 建议的抢话比例（供 Agent 参考）
+    acoustics:
+      shot_scale_wet_scale: 1.0         # 混响干湿比整体系数
+      room_tone_gain_db: -47.0          # 环境底噪铺底电平
+      room_tone_min_rms_dbfs: -56.0
+      ir_wet_default_db: -16.0
+      dry_wet_floor_db: -32.0           # 干湿比下限：再干的景别也保留微量空间
+      bus_glue:
+        threshold_db: -20.0
+        ratio: 2.2
+        attack_ms: 25.0
+        release_ms: 260.0
+        makeup_db: 2.0
+      bgm_duck:
+        enabled: true
+        threshold_db: -34.0
+        reduction_db: -9.0
+        attack_ms: 60.0
+        release_ms: 420.0
+    loudness:
+      target_lufs: -20.0
+      true_peak_dbtp: -1.0
+      lra: 11.0
+    export:
+      ass_font: "思源黑体 Heavy"
+      ass_font_size: 64
+      ass_primary_colour: "&H00FFFFFF"
+      ass_outline_colour: "&H00101010"
+      ass_back_colour: "&H80000000"
+      ass_outline: 3.2
+      ass_shadow: 1.4
+      ass_margin_v: 430                # 竖屏短剧安全区（避开底部 UI）
+
+  # 2) 都市爽剧 / 情感 / 逆袭：节奏快、情绪外放、清晰度优先
+  urban_melodrama:
+    label: "都市爽剧（情感/逆袭/甜宠）"
+    performance:
+      energy_range: [0.40, 1.00]
+      restraint_range: [0.10, 0.75]
+      intimacy_range: [0.30, 0.90]
+      subtext_range: [0.20, 0.90]
+      overacting_guard: false
+    spoken_rewrite:
+      aggressiveness: 0.60
+      allow_fillers: true
+      allow_elision: true
+      allow_syllable_drop: false
+      max_filler_per_line: 1
+    timeline:
+      default_gap_ms: 140               # 快节奏，句间更紧
+      min_gap_ms: 20
+      default_pre_breath: true
+      pre_breath_len_ms: [110, 300]
+      backchannel_gain_db: -15.0
+      overlap_probability: 0.50
+    acoustics:
+      shot_scale_wet_scale: 0.85
+      room_tone_gain_db: -50.0
+      room_tone_min_rms_dbfs: -58.0
+      ir_wet_default_db: -18.0
+      dry_wet_floor_db: -34.0
+      bus_glue:
+        threshold_db: -18.0
+        ratio: 2.8
+        attack_ms: 15.0
+        release_ms: 200.0
+        makeup_db: 3.0
+      bgm_duck:
+        enabled: true
+        threshold_db: -30.0
+        reduction_db: -11.0
+        attack_ms: 40.0
+        release_ms: 320.0
+    loudness:
+      target_lufs: -16.0                # 短视频平台常用响度
+      true_peak_dbtp: -1.0
+      lra: 8.0
+    export:
+      ass_font: "阿里巴巴普惠体 Heavy"
+      ass_font_size: 72
+      ass_primary_colour: "&H00FFFFFF"
+      ass_outline_colour: "&H00181410"
+      ass_back_colour: "&H80000000"
+      ass_outline: 4.0
+      ass_shadow: 1.6
+      ass_margin_v: 400
+
+  # 3) 科幻史诗 / 古风权谋：空间宏大、混响足、台词分量重
+  epic_scifi_ancient:
+    label: "史诗科幻 / 古风权谋"
+    performance:
+      energy_range: [0.30, 0.95]
+      restraint_range: [0.30, 0.95]
+      intimacy_range: [0.10, 0.70]
+      subtext_range: [0.40, 1.00]
+      overacting_guard: false
+    spoken_rewrite:
+      aggressiveness: 0.45              # 古风/史诗保留书面语骨架
+      allow_fillers: false
+      allow_elision: false
+      allow_syllable_drop: false
+      max_filler_per_line: 0
+    timeline:
+      default_gap_ms: 320
+      min_gap_ms: 120
+      default_pre_breath: true
+      pre_breath_len_ms: [220, 560]
+      backchannel_gain_db: -20.0
+      overlap_probability: 0.20
+    acoustics:
+      shot_scale_wet_scale: 1.35
+      room_tone_gain_db: -46.0
+      room_tone_min_rms_dbfs: -55.0
+      ir_wet_default_db: -11.0
+      dry_wet_floor_db: -26.0
+      bus_glue:
+        threshold_db: -22.0
+        ratio: 2.0
+        attack_ms: 40.0
+        release_ms: 380.0
+        makeup_db: 2.0
+      bgm_duck:
+        enabled: true
+        threshold_db: -32.0
+        reduction_db: -8.0
+        attack_ms: 90.0
+        release_ms: 600.0
+    loudness:
+      target_lufs: -18.0
+      true_peak_dbtp: -1.0
+      lra: 13.0
+    export:
+      ass_font: "方正清刻本悦宋"
+      ass_font_size: 66
+      ass_primary_colour: "&H00F2F2F2"
+      ass_outline_colour: "&H00201C18"
+      ass_back_colour: "&H80000000"
+      ass_outline: 3.0
+      ass_shadow: 2.0
+      ass_margin_v: 450
+
+  # 4) 2D 漫剧 / 二次元 / 轻喜剧：表演夸张、清晰、空间弱
+  anime_comedy:
+    label: "2D 漫剧 / 二次元轻喜剧"
+    performance:
+      energy_range: [0.55, 1.00]
+      restraint_range: [0.00, 0.45]
+      intimacy_range: [0.30, 1.00]
+      subtext_range: [0.05, 0.60]
+      overacting_guard: false
+    spoken_rewrite:
+      aggressiveness: 0.85
+      allow_fillers: true
+      allow_elision: true
+      allow_syllable_drop: true
+      max_filler_per_line: 3
+    timeline:
+      default_gap_ms: 90                # 漫剧节奏极快
+      min_gap_ms: -60
+      default_pre_breath: false         # 漫剧吸气声一般省略
+      pre_breath_len_ms: [80, 220]
+      backchannel_gain_db: -14.0
+      overlap_probability: 0.55
+    acoustics:
+      shot_scale_wet_scale: 0.55        # 空间感弱，避免“电影腔”压住表演
+      room_tone_gain_db: -52.0
+      room_tone_min_rms_dbfs: -60.0
+      ir_wet_default_db: -22.0
+      dry_wet_floor_db: -36.0
+      bus_glue:
+        threshold_db: -17.0
+        ratio: 3.0
+        attack_ms: 10.0
+        release_ms: 160.0
+        makeup_db: 3.5
+      bgm_duck:
+        enabled: true
+        threshold_db: -28.0
+        reduction_db: -12.0
+        attack_ms: 30.0
+        release_ms: 260.0
+    loudness:
+      target_lufs: -15.0
+      true_peak_dbtp: -1.0
+      lra: 7.0
+    export:
+      ass_font: "站酷快乐体"
+      ass_font_size: 76
+      ass_primary_colour: "&H00FFFFFF"
+      ass_outline_colour: "&H00301E18"
+      ass_back_colour: "&H80000000"
+      ass_outline: 4.4
+      ass_shadow: 1.2
+      ass_margin_v: 390
+
+# ----------------------------------------------------------------------------
+# 景别（shot_scale）→ EQ / 距离 / 混响发送 映射表
+# 数值含义见 references/acoustic-dsp-guide.md
+# ----------------------------------------------------------------------------
+shot_scales:
+  ECU:            # 大特写：贴耳、齿音可闻、低频近讲效应
+    label: "大特写"
+    distance_m: 0.25
+    highpass_hz: 55.0
+    low_shelf: {freq_hz: 140.0, gain_db: 3.5}
+    presence: {freq_hz: 3800.0, gain_db: 2.5, q: 0.9}
+    high_shelf: {freq_hz: 9500.0, gain_db: 2.0}
+    lowpass_hz: 16500.0
+    reverb_send_db: -21.0
+    gain_db: 0.5
+    pan_width: 0.10
+  CU:             # 特写
+    label: "特写"
+    distance_m: 0.50
+    highpass_hz: 70.0
+    low_shelf: {freq_hz: 160.0, gain_db: 2.0}
+    presence: {freq_hz: 3400.0, gain_db: 1.8, q: 0.9}
+    high_shelf: {freq_hz: 10000.0, gain_db: 1.2}
+    lowpass_hz: 15000.0
+    reverb_send_db: -18.0
+    gain_db: 0.0
+    pan_width: 0.18
+  MS:             # 中景
+    label: "中景"
+    distance_m: 1.20
+    highpass_hz: 95.0
+    low_shelf: {freq_hz: 180.0, gain_db: 0.0}
+    presence: {freq_hz: 3000.0, gain_db: 0.8, q: 1.0}
+    high_shelf: {freq_hz: 9000.0, gain_db: -0.8}
+    lowpass_hz: 12500.0
+    reverb_send_db: -14.0
+    gain_db: -1.2
+    pan_width: 0.30
+  WS:             # 全景
+    label: "全景"
+    distance_m: 3.00
+    highpass_hz: 150.0
+    low_shelf: {freq_hz: 200.0, gain_db: -2.5}
+    presence: {freq_hz: 2600.0, gain_db: -0.5, q: 1.0}
+    high_shelf: {freq_hz: 8000.0, gain_db: -3.0}
+    lowpass_hz: 9000.0
+    reverb_send_db: -9.0
+    gain_db: -3.0
+    pan_width: 0.42
+  OS:             # 远景 / 大远景
+    label: "远景"
+    distance_m: 7.00
+    highpass_hz: 220.0
+    low_shelf: {freq_hz: 220.0, gain_db: -4.0}
+    presence: {freq_hz: 2200.0, gain_db: -1.5, q: 1.0}
+    high_shelf: {freq_hz: 7000.0, gain_db: -5.0}
+    lowpass_hz: 6500.0
+    reverb_send_db: -5.5
+    gain_db: -5.5
+    pan_width: 0.55
+  VO:             # 内心独白 / 画外音：贴耳但无现场空间
+    label: "内心独白/画外音"
+    distance_m: 0.20
+    highpass_hz: 85.0
+    low_shelf: {freq_hz: 150.0, gain_db: 2.5}
+    presence: {freq_hz: 3200.0, gain_db: 1.2, q: 0.8}
+    high_shelf: {freq_hz: 11000.0, gain_db: 1.5}
+    lowpass_hz: 14000.0
+    reverb_send_db: -26.0
+    use_own_reverb: true               # VO 使用专属短 plate，不吃现场空间
+    gain_db: 0.0
+    pan_width: 0.0
+
+# ----------------------------------------------------------------------------
+# 遮挡 / 传导状态（delivery_filter）→ 滤波与衰减
+# ----------------------------------------------------------------------------
+delivery_filters:
+  none:
+    label: "无遮挡"
+    gain_db: 0.0
+    filters: []
+  back_turned:                        # 背身说话：高频被身体吸收
+    label: "背身"
+    gain_db: -3.5
+    filters:
+      - {type: lowpass, freq_hz: 2600.0, order: 2}
+      - {type: peaking, freq_hz: 450.0, gain_db: 2.0, q: 1.2}
+    reverb_send_boost_db: 2.0
+  behind_door:                        # 隔门 / 隔墙
+    label: "隔门"
+    gain_db: -8.0
+    filters:
+      - {type: lowpass, freq_hz: 1100.0, order: 4}
+      - {type: highpass, freq_hz: 180.0, order: 2}
+      - {type: peaking, freq_hz: 320.0, gain_db: 3.0, q: 1.4}
+    reverb_send_boost_db: 5.0
+  phone_call:                         # 电话 / 对讲机：窄带 + 轻微削波
+    label: "电话"
+    gain_db: -2.0
+    filters:
+      - {type: highpass, freq_hz: 380.0, order: 4}
+      - {type: lowpass, freq_hz: 3200.0, order: 4}
+      - {type: peaking, freq_hz: 1800.0, gain_db: 4.0, q: 1.6}
+      - {type: softclip, drive_db: 6.0}
+    reverb_send_boost_db: -6.0
+    force_mono: true
+  mask_helmet:                        # 口罩 / 头盔：闷 + 共振峰
+    label: "口罩/头盔"
+    gain_db: -4.0
+    filters:
+      - {type: lowpass, freq_hz: 1900.0, order: 3}
+      - {type: peaking, freq_hz: 950.0, gain_db: 6.0, q: 2.4}
+      - {type: peaking, freq_hz: 2400.0, gain_db: -4.0, q: 1.2}
+    reverb_send_boost_db: 3.0
+  inner_thought:                      # 内心独白：贴耳 + 专属空间
+    label: "内心独白"
+    gain_db: 0.0
+    filters:
+      - {type: highpass, freq_hz: 110.0, order: 2}
+      - {type: lowpass, freq_hz: 8000.0, order: 2}
+      - {type: peaking, freq_hz: 280.0, gain_db: 2.0, q: 1.0}
+    reverb_send_boost_db: 0.0
+    use_own_reverb: true
+
+# ----------------------------------------------------------------------------
+# 空间类型（space_type）→ IR 文件 / Room Tone 文件 / 混响特性
+# IR 与 room tone 由 scripts/bootstrap_assets.py 生成到 assets/
+# ----------------------------------------------------------------------------
+spaces:
+  car_interior:
+    label: "车内（密闭小空间）"
+    ir: "irs/car_interior.wav"
+    room_tone: "room_tones/car_interior_rain_night.wav"
+    ir_gain_db: -3.0
+    pre_delay_ms: 4.0
+    wet_scale: 0.8
+    low_cut_hz: 180.0
+  small_room:
+    label: "小房间（卧室/审讯室）"
+    ir: "irs/small_room.wav"
+    room_tone: "room_tones/small_room_hum.wav"
+    ir_gain_db: -2.0
+    pre_delay_ms: 6.0
+    wet_scale: 1.0
+    low_cut_hz: 150.0
+  living_room:
+    label: "客厅 / 公寓"
+    ir: "irs/living_room.wav"
+    room_tone: "room_tones/living_room_air.wav"
+    ir_gain_db: -2.0
+    pre_delay_ms: 9.0
+    wet_scale: 1.1
+    low_cut_hz: 140.0
+  office:
+    label: "办公室 / 开放式工位"
+    ir: "irs/office.wav"
+    room_tone: "room_tones/office_hvac.wav"
+    ir_gain_db: -2.5
+    pre_delay_ms: 11.0
+    wet_scale: 1.15
+    low_cut_hz: 160.0
+  corridor:
+    label: "走廊 / 楼道"
+    ir: "irs/corridor.wav"
+    room_tone: "room_tones/corridor_fluorescent.wav"
+    ir_gain_db: -1.5
+    pre_delay_ms: 14.0
+    wet_scale: 1.35
+    low_cut_hz: 130.0
+  street_exterior:
+    label: "街道（室外半开放）"
+    ir: "irs/street_exterior.wav"
+    room_tone: "room_tones/street_city_night.wav"
+    ir_gain_db: -4.0
+    pre_delay_ms: 22.0
+    wet_scale: 0.7
+    low_cut_hz: 120.0
+  large_hall:
+    label: "大厅 / 殿堂"
+    ir: "irs/large_hall.wav"
+    room_tone: "room_tones/large_hall_air.wav"
+    ir_gain_db: 0.0
+    pre_delay_ms: 28.0
+    wet_scale: 1.8
+    low_cut_hz: 110.0
+  bathroom_tile:
+    label: "浴室 / 瓷砖空间"
+    ir: "irs/bathroom_tile.wav"
+    room_tone: "room_tones/bathroom_vent.wav"
+    ir_gain_db: -1.0
+    pre_delay_ms: 3.0
+    wet_scale: 1.5
+    low_cut_hz: 200.0
+  cave_tunnel:
+    label: "洞穴 / 隧道 / 机舱管道"
+    ir: "irs/cave_tunnel.wav"
+    room_tone: "room_tones/cave_drip_air.wav"
+    ir_gain_db: 0.5
+    pre_delay_ms: 32.0
+    wet_scale: 2.0
+    low_cut_hz: 100.0
+  sci_fi_ship:
+    label: "飞船舱室 / 科幻内景"
+    ir: "irs/sci_fi_ship.wav"
+    room_tone: "room_tones/sci_fi_ship_hum.wav"
+    ir_gain_db: -1.0
+    pre_delay_ms: 8.0
+    wet_scale: 1.25
+    low_cut_hz: 170.0
+  inner_plate:
+    label: "内心独白专属短混响"
+    ir: "irs/inner_plate.wav"
+    room_tone: null
+    ir_gain_db: -6.0
+    pre_delay_ms: 18.0
+    wet_scale: 0.6
+    low_cut_hz: 220.0
+
+# ----------------------------------------------------------------------------
+# 呼吸 / 气口 / 听者反应 / SFX 资产名映射（由 bootstrap_assets.py 生成）
+# ----------------------------------------------------------------------------
+assets:
+  breaths:
+    inhale_soft: "breaths_backchannels/inhale_soft.wav"
+    inhale_sharp: "breaths_backchannels/inhale_sharp.wav"
+    inhale_shaky: "breaths_backchannels/inhale_shaky.wav"
+    exhale_sigh: "breaths_backchannels/exhale_sigh.wav"
+    nose_breath: "breaths_backchannels/nose_breath.wav"
+  backchannels:
+    mm_hm: "breaths_backchannels/bc_mm_hm.wav"
+    yeah_soft: "breaths_backchannels/bc_yeah_soft.wav"
+    huh_low: "breaths_backchannels/bc_huh_low.wav"
+    laugh_breath: "breaths_backchannels/bc_laugh_breath.wav"
+    tsk: "breaths_backchannels/bc_tsk.wav"
+  sfx:
+    thunder_distant: "sfx/thunder_distant.wav"
+    rain_gust: "sfx/rain_gust.wav"
+    car_door_slam: "sfx/car_door_slam.wav"
+    door_slam: "sfx/door_slam.wav"
+    glass_clink: "sfx/glass_clink.wav"
+    phone_buzz: "sfx/phone_buzz.wav"
+    whoosh: "sfx/whoosh.wav"
+    impact_low: "sfx/impact_low.wav"
+    cloth_rustle: "sfx/cloth_rustle.wav"
+    heartbeat: "sfx/heartbeat.wav"
+
+# ----------------------------------------------------------------------------
+# 引擎与缓存
+# ----------------------------------------------------------------------------
+engines:
+  cache_dir: ".cache/lines"
+  cache_version: "v1"
+  providers:
+    minimax:
+      base_url_env: "MINIMAX_BASE_URL"
+      api_key_env: "MINIMAX_API_KEY"
+      default_base_url: "https://api.minimaxi.com"
+      model: "speech-02-hd"
+      timeout_s: 60
+      max_retries: 3
+    fish_audio:
+      base_url_env: "FISH_AUDIO_BASE_URL"
+      api_key_env: "FISH_AUDIO_API_KEY"
+      default_base_url: "https://api.fish.audio"
+      model: "speech-1.6"
+      timeout_s: 60
+      max_retries: 3
+    indextts2_http:
+      base_url_env: "INDEXTTS2_BASE_URL"
+      api_key_env: "INDEXTTS2_API_KEY"
+      default_base_url: "http://127.0.0.1:9880"
+      model: "index-tts2"
+      timeout_s: 120
+      max_retries: 2
+    edge_tts:
+      default_voice: "zh-CN-YunxiNeural"
+      timeout_s: 45
+      max_retries: 2
+    sts_override:
+      base_url_env: "STS_BASE_URL"
+      api_key_env: "STS_API_KEY"
+      default_base_url: ""
+      model: "sts-v1"
+      timeout_s: 120
+      max_retries: 2
+    offline_synth:
+      deterministic: true

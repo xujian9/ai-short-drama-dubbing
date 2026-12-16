@@ -1,0 +1,16 @@
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6.0
+
+# ---- 可选：在线 TTS / STS 适配器 ----
+httpx>=0.25          # minimax / fish_audio / indextts2_http / sts_override 远程调用
+edge-tts>=6.1        # 免费快速中文预览轨
+
+# ---- 可选：FFmpeg 二进制（零配置安装，强烈推荐）----
+imageio-ffmpeg>=0.4.9
+
+# ---- 可选：原视频人声剥离（铁律6 最佳方案）----
+# demucs>=4.0        # 体积较大（需 torch），未安装时自动降级到 FFmpeg 方案
+
+# ---- 可选：更高质量的效果器 ----
+# pedalboard>=0.9    # Spotify 的 C++ DSP 效果器（当前引擎未依赖）

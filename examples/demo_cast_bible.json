@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "project": "雨夜车内 · 六句高冲突对手戏",
+    "voice_bible_version": "1.0",
+    "global_rules": {
+      "forbid_broadcast_reference": true,
+      "reference_source_whitelist": ["film_sync_sound", "natural_speech_slice", "field_recording"],
+      "note": "参考音必须来自影视同期声或自然口语切片，严禁播音腔/有声书腔/其他 TTS 输出"
+    }
+  },
+  "cast": [
+    {
+      "speaker_id": "A",
+      "name": "沈砚（男，34，刑辩律师）",
+      "gender": "male",
+      "age_range": "30-40",
+      "voice_version": "v1",
+      "voice_id": "voice_shenyan_v1",
+      "voice_ref": {
+        "path": "assets/voices/ref_A_v1.wav",
+        "source_type": "film_sync_sound",
+        "source_note": "《暗流》第 2 集审讯室同期声切片，22 秒，保留现场底噪",
+        "broadcast_style": false,
+        "duration_hint_s": 22,
+        "must_not_be": ["broadcast_anchor", "audiobook", "tts_output"]
+      },
+      "acoustic_fingerprint": {
+        "f0_range_hz": [92, 138],
+        "pitch_tendency": "偏低，句尾下坠",
+        "pace": "中偏慢，停顿多",
+        "texture": "略沙，喉音重，克制",
+        "signature": "压着嗓子说话，重音落在动词上"
+      },
+      "tts": {
+        "minimax": {
+          "voice_id": "REPLACE_WITH_MINIMAX_VOICE_ID",
+          "model": "speech-02-hd",
+          "emotion": "neutral"
+        },
+        "fish_audio": {
+          "reference_id": "REPLACE_WITH_FISH_REFERENCE_ID",
+          "model": "speech-1.6"
+        },
+        "indextts2_http": {
+          "speaker": "A",
+          "emotion_audio": "assets/voices/emo_A.wav"
+        },
+        "edge_tts": {
+          "voice": "zh-CN-YunjianNeural",
+          "rate": "+0%",
+          "pitch": "-4Hz"
+        }
+      },
+      "sts": {
+        "target_voice_id": "voice_shenyan_v1",
+        "preserve_prosody": true
+      },
+      "offline_synth": {
+        "f0": 112,
+        "formants": [
+          [640, 4.0, 1.0],
+          [1180, 5.0, 0.55],
+          [2450, 6.0, 0.26]
+        ],
+        "rate": 0.94,
+        "seed": "A"
+      }
+    },
+    {
+      "speaker_id": "B",
+      "name": "林栖（女，29，涉案证人）",
+      "gender": "female",
+      "age_range": "25-35",
+      "voice_version": "v1",
+      "voice_id": "voice_linqi_v1",
+      "voice_ref": {
+        "path": "assets/voices/ref_B_v1.wav",
+        "source_type": "natural_speech_slice",
+        "source_note": "演员试戏时的自然说话录音，18 秒，非念稿",
+        "broadcast_style": false,
+        "duration_hint_s": 18,
+        "must_not_be": ["broadcast_anchor", "audiobook", "tts_output"]
+      },
+      "acoustic_fingerprint": {
+        "f0_range_hz": [185, 290],
+        "pitch_tendency": "偏高，情绪波动时上扬",
+        "pace": "中偏快，被逼问时更急",
+        "texture": "气声多，尾音易碎",
+        "signature": "先吸气再开口，句尾常带颤"
+      },
+      "tts": {
+        "minimax": {
+          "voice_id": "REPLACE_WITH_MINIMAX_VOICE_ID",
+          "model": "speech-02-hd",
+          "emotion": "neutral"
+        },
+        "fish_audio": {
+          "reference_id": "REPLACE_WITH_FISH_REFERENCE_ID",
+          "model": "speech-1.6"
+        },
+        "indextts2_http": {
+          "speaker": "B",
+          "emotion_audio": "assets/voices/emo_B.wav"
+        },
+        "edge_tts": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+0%",
+          "pitch": "+0Hz"
+        }
+      },
+      "sts": {
+        "target_voice_id": "voice_linqi_v1",
+        "preserve_prosody": true
+      },
+      "offline_synth": {
+        "f0": 228,
+        "formants": [
+          [780, 4.0, 1.0],
+          [1420, 5.0, 0.55],
+          [2850, 6.0, 0.30]
+        ],
+        "rate": 1.06,
+        "seed": "B"
+      }
+    }
+  ]
+}

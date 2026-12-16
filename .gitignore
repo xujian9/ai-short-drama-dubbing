@@ -1,0 +1,41 @@
+# ---- 运行时产物（可再生，不入库）----
+outputs/
+.cache/
+*.wav.tmp
+*.premaster.wav
+*.loudnorm.wav
+
+# ---- 由 scripts/bootstrap_assets.py 自动生成的音频资产 ----
+# 全部确定性合成，克隆后运行 `python scripts/bootstrap_assets.py` 即可重建
+assets/irs/*.wav
+assets/room_tones/*.wav
+assets/breaths_backchannels/*.wav
+assets/sfx/*.wav
+
+# ---- 真实参考音（版权敏感，绝不入库）----
+assets/voices/*.wav
+assets/voices/*.mp3
+assets/voices/*.flac
+assets/native/
+
+# ---- 密钥 ----
+.env
+.env.*
+*.key
+secrets.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
